@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Лента постов{% endblock %}
+
+{% block content %}
+<div class="container">
+  <h2>🔥 Лента постов</h2>
+
+  {% if request.user.is_authenticated %}
+      <p><a href="{% url 'posts:create_post' %}" class="btn">✍️ Создать пост</a></p>
+  {% endif %}
+
+  {% for post in posts %}
+  <div class="post">
+      <p><strong>{{ post.author.username }}</strong> — {{ post.created_at|date:"d.m.Y H:i" }}</p>
+      <p>{{ post.content }}</p>
+      {% if post.image %}
+          <img src="{{ post.image.url }}" alt="Изображение поста">
+      {% endif %}
+  </div>
+  {% empty %}
+      <p>🌾 Пока нет постов. Будь первым, кто поделится мыслью!</p>
+  {% endfor %}
+</div>
+{% endblock %}

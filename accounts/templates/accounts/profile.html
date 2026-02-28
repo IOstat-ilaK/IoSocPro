@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Пристанище{% endblock %}
+
+{% block content %}
+<h2>Пристанище</h2>
+<p>Именем наречённый - {{ request.user.username }}!</p>
+
+
+{% if request.user.avatar %}
+    <img src="{{ request.user.avatar.url }}" width="300" style="border-radius: 80%;">
+{% else %}
+    <p>Аватар не загружен.</p>
+{% endif %}
+
+<h3>О себе:</h3>
+<p>{{request.user.bio}}</p>
+
+<p><a href="{% url 'accounts:profile_change' %}">Изменить нить судьбы!</a></p>
+<p><a href="{% url 'accounts:logout' %}">Покинуть ряды</a></p>
+
+{% endblock %}

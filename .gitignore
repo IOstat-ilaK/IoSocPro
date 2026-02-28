@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual env
+venv/
+ENV/
+env/
+
+# Django
+*.log
+*.pot
+*.pyc
+media/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+
+
+cat > .gitignore << EOF
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+*.log
+.DS_Store
+EOF

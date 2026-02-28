@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Редактура{% endblock %}
+{% block content %}
+<h2>Редачим</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Сохранить</button>
+    <a href="{% url 'main' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

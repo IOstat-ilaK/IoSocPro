@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="post-detail">
+    {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-image">
+    {% endif %}
+    
+    <h2 class="post-title">{{ post.title }}</h2>
+    <p class="post-content">{{ post.content|linebreaks }}</p>
+    
+    <hr>
+    <div class="post-meta">
+        <p>Автор: {{ post.author.username }}</p>
+        <p>Дата: {{ post.created_at|date:"d.m.Y H:i" }}</p>
+    </div>
+</div>
+
+<hr>
+<h3>Комментарии</h3>
+
+{% for comment in post.comments.all %}
+<div class="comment">
+    <p><strong>{{ comment.author.username }}</strong> • {{ comment.created_at|date:"d.m.Y H:i" }}</p>
+    {% if comment.text %}
+        <p>{{ comment.text }}</p>
+    {% endif %}
+    {% if comment.image %}
+        <img src="{{ comment.image.url }}" alt="Фото комментария" class="comment-image">
+    {% endif %}
+    {% if comment.author == user %}
+        <p>
+            <a href="{% url 'comments:edit' comment.pk %}">Редактировать</a> |
+            <a href="{% url 'comments:delete' comment.pk %}">Удалить</a>
+        </p>
+    {% endif %}
+</div>
+{% empty %}
+<p>Пока нет комментариев. Будь первым!</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+<form method="post" enctype="multipart/form-data" action="{% url 'comments:add' post.id %}">
+    {% csrf_token %}
+    {{ comment_form.as_p }}
+    <button type="submit">Добавить комментарий</button>
+</form>
+{% else %}
+<p><a href="{% url 'accounts:login' %}">Войдите</a>, чтобы оставить комментарий</p>
+{% endif %}
+
+
+{% endblock %}
+
+
+

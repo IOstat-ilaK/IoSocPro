@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Славянизация{% endblock %}
+
+{% block content %}
+<h2>Хочешь вступить в наши славянские ряды?</h2>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Я готов</button>
+</form>
+<a href="{% url 'accounts:login' %}">Уже есть аккаунт?</a>
+{% endblock %}
